@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Andrej (Andy) Pilipović · AI showreel</title>
+<meta name="description" content="How an IT and operations lead moved a company's work onto AI: real examples and what changed.">
+<style>
+:root {
+  --bg: #0d1014; --panel: #151a21; --line: #262d37;
+  --ink: #f2f4f7; --muted: #9aa5b4; --accent: #f2a600;
+  --font: "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+html, body { overflow-x: hidden; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); line-height: 1.45; -webkit-font-smoothing: antialiased; }
+a { color: var(--accent); }
+
+/* ---------- reel ---------- */
+.reel { position: relative; height: 100vh; min-height: 520px; max-height: 1100px; overflow: hidden; border-bottom: 1px solid var(--line); }
+.scene { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; padding: 6vh 8vw 14vh; opacity: 0; visibility: hidden; transition: opacity .6s ease, visibility 0s linear .6s; }
+.scene.on { opacity: 1; visibility: visible; transition: opacity .6s ease; }
+.kicker { font-size: clamp(12px, 1.1vw, 15px); letter-spacing: .18em; text-transform: uppercase; color: var(--accent); margin: 0 0 2.2vh; font-weight: 600; }
+.big { font-size: clamp(34px, 6vw, 92px); line-height: 1.04; font-weight: 700; letter-spacing: -.02em; margin: 0; max-width: 17ch; text-wrap: balance; }
+.mid { font-size: clamp(24px, 3.4vw, 52px); line-height: 1.12; font-weight: 700; letter-spacing: -.015em; margin: 0; max-width: 24ch; text-wrap: balance; }
+.sub { font-size: clamp(16px, 1.6vw, 24px); color: var(--muted); margin: 2.4vh 0 0; max-width: 46ch; }
+.cap { font-size: clamp(15px, 1.4vw, 21px); color: var(--muted); margin: 4vh 0 0; }
+.cap b { color: var(--ink); font-weight: 600; }
+
+.step { opacity: 0; transform: translateY(14px); transition: opacity .55s ease, transform .55s ease; }
+.scene.on .step.in { opacity: 1; transform: none; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 1.2vh 1vw; margin: 4vh 0 0; max-width: 1100px; padding: 0; list-style: none; }
+.chips li { border: 1px solid var(--line); background: var(--panel); border-radius: 999px; padding: .55em 1.1em; font-size: clamp(14px, 1.45vw, 21px); }
+
+.timeline { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin: 5vh 0 0; max-width: 1200px; padding: 0; list-style: none; }
+.timeline li { border-top: 2px solid var(--line); padding: 2vh 1.6vw 0 0; position: relative; }
+.timeline li::before { content: ""; position: absolute; top: -7px; left: 0; width: 12px; height: 12px; border-radius: 50%; background: var(--line); }
+.timeline li.hot { border-top-color: var(--accent); }
+.timeline li.hot::before { background: var(--accent); }
+.timeline .yr { font-size: clamp(18px, 2.2vw, 32px); font-weight: 700; }
+.timeline .what { font-size: clamp(13px, 1.25vw, 18px); color: var(--muted); margin-top: .6vh; }
+
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3vw; margin: 4vh 0 0; max-width: 1200px; }
+.stat .n { font-size: clamp(44px, 7.4vw, 116px); font-weight: 700; letter-spacing: -.03em; line-height: 1; font-variant-numeric: tabular-nums; }
+.stat .n small { font-size: .38em; font-weight: 600; color: var(--muted); letter-spacing: 0; }
+.stat .l { font-size: clamp(13px, 1.3vw, 19px); color: var(--muted); margin-top: 1.2vh; max-width: 24ch; }
+
+.pairs { display: grid; gap: 4.5vh; margin: 4vh 0 0; max-width: 1200px; }
+.pair .l { font-size: clamp(14px, 1.4vw, 20px); color: var(--muted); margin-bottom: .8vh; }
+.pair .v { font-size: clamp(38px, 6.4vw, 100px); font-weight: 700; letter-spacing: -.025em; line-height: 1; display: flex; align-items: baseline; gap: .35em; flex-wrap: wrap; }
+.pair .from { color: var(--muted); text-decoration: line-through; text-decoration-thickness: .05em; }
+.pair .arrow { color: var(--accent); font-weight: 400; }
+
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.6vw; margin: 4vh 0 0; max-width: 1200px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 2.6vh 1.6vw; }
+.card .n { font-size: clamp(30px, 4vw, 62px); font-weight: 700; letter-spacing: -.02em; line-height: 1; }
+.card .l { font-size: clamp(13px, 1.25vw, 18px); color: var(--muted); margin-top: 1.2vh; }
+
+.flow { display: flex; flex-wrap: wrap; align-items: center; gap: 1.4vh 1vw; margin: 4.5vh 0 0; font-size: clamp(18px, 2.4vw, 36px); font-weight: 700; }
+.flow .box { border: 1px solid var(--line); background: var(--panel); border-radius: 12px; padding: .5em .8em; }
+.flow .arrow { color: var(--accent); font-weight: 400; }
+
+/* controls */
+.bar { position: absolute; left: 8vw; right: 8vw; bottom: 5vh; display: flex; align-items: center; gap: 16px; }
+.ticks { flex: 1; display: flex; gap: 6px; }
+.tick { flex: 1; height: 3px; background: var(--line); border-radius: 2px; overflow: hidden; cursor: pointer; padding: 0; border: 0; }
+.tick i { display: block; height: 100%; width: 0; background: var(--accent); }
+.tick.done i { width: 100%; }
+.btn { background: none; border: 1px solid var(--line); color: var(--ink); border-radius: 999px; font: 600 13px var(--font); padding: 8px 14px; cursor: pointer; }
+.btn:hover { border-color: var(--muted); }
+.btn:focus-visible, .tick:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.who { position: absolute; top: 4vh; left: 8vw; right: 8vw; display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); letter-spacing: .04em; }
+.who a { color: var(--muted); text-decoration: none; }
+.who a:hover { color: var(--ink); }
+
+/* ---------- examples ---------- */
+.wrap { max-width: 1080px; margin: 0 auto; padding: 72px 6vw 40px; }
+.wrap h2 { font-size: clamp(26px, 3.2vw, 40px); letter-spacing: -.015em; margin: 0 0 10px; }
+.wrap > p.lead { color: var(--muted); font-size: 18px; max-width: 62ch; margin: 0 0 36px; }
+.ex { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+.ex article { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 24px 24px 22px; }
+.ex h3 { margin: 0 0 8px; font-size: 20px; letter-spacing: -.01em; }
+.ex p { margin: 0 0 10px; color: #c9d1dc; font-size: 15.5px; }
+.ex .res { color: var(--ink); font-weight: 600; margin: 0; }
+.ex .tag { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin: 0 0 10px; }
+.method { margin: 56px 0 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px 32px; padding: 0; list-style: none; counter-reset: m; }
+.method li { counter-increment: m; padding: 14px 0 14px 44px; border-top: 1px solid var(--line); position: relative; font-size: 15.5px; color: #c9d1dc; }
+.method li::before { content: counter(m); position: absolute; left: 0; top: 12px; font-weight: 700; color: var(--accent); font-size: 20px; }
+.method b { color: var(--ink); }
+.note { margin: 44px 0 0; padding: 18px 20px; border-left: 3px solid var(--accent); background: var(--panel); color: #c9d1dc; font-size: 15.5px; border-radius: 0 10px 10px 0; }
+footer { max-width: 1080px; margin: 0 auto; padding: 28px 6vw 64px; color: var(--muted); font-size: 14.5px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+
+@media (max-width: 760px) {
+  .stats, .cards, .ex, .method { grid-template-columns: 1fr; }
+  .timeline { grid-template-columns: 1fr 1fr; row-gap: 3vh; }
+  .stats { gap: 2.4vh; } .cards { gap: 1.4vh; }
+  .scene { padding: 9vh 7vw 15vh; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scene, .step { transition: none; }
+  html { scroll-behavior: auto; }
+}
+</style>
+</head>
+<body>
+
+<section class="reel" id="reel" aria-label="Showreel">
+  <div class="who"><span>Andrej (Andy) Pilipović</span><a href="#examples">Real examples ↓</a></div>
+
+  <div class="scene" data-ms="6000">
+    <p class="kicker step">AI Transformation · Operations · IT</p>
+    <h1 class="big step">I make AI the way a team works.</h1>
+    <p class="sub step">Three and a half years as the first technical hire at a US solar-operations company. Operator first. Then AI.</p>
+  </div>
+
+  <div class="scene" data-ms="9000">
+    <p class="kicker step">2023 – 2025 · Before AI</p>
+    <h2 class="mid step">I ran the operation, so I know which work is worth automating.</h2>
+    <ul class="chips">
+      <li class="step">Core stack from zero: CRM, project management, telephony</li>
+      <li class="step">Helpdesk and IT function</li>
+      <li class="step">Company-wide tool migrations</li>
+      <li class="step">A business unit grown from 3 to 15 people</li>
+      <li class="step">150+ SOPs, guides and checklists</li>
+    </ul>
+  </div>
+
+  <div class="scene" data-ms="10000">
+    <p class="kicker step">The turn</p>
+    <h2 class="mid step">Same operator. New leverage.</h2>
+    <ol class="timeline">
+      <li class="step"><div class="yr">2023</div><div class="what">ChatGPT and scripts against the work-management API</div></li>
+      <li class="step"><div class="yr">2025</div><div class="what">n8n pipelines and admin automations on live queues</div></li>
+      <li class="step hot"><div class="yr">Feb 2026</div><div class="what">Claude agents and reusable skills, for me and for colleagues</div></li>
+      <li class="step hot"><div class="yr">Jul 2026</div><div class="what">Production software, shipped through AI agents</div></li>
+    </ol>
+  </div>
+
+  <div class="scene" data-ms="11000">
+    <p class="kicker step">Jul – Dec 2026 · Production software, not a programmer</p>
+    <div class="stats">
+      <div class="stat step"><div class="n"><span data-count="139">139</span><small> of 416</small></div><div class="l">pull requests merged to the intake platform in six months: a third of the team's output</div></div>
+      <div class="stat step"><div class="n" data-count="962">962</div><div class="l">commits directed across five repositories in 2026</div></div>
+      <div class="stat step"><div class="n"><small>~</small><span data-count="8000" data-sep="1">8,000</span></div><div class="l">jobs in the two client books the automation served</div></div>
+    </div>
+    <p class="cap step"><b>AI agents wrote the code.</b> I specified it, tested it and shipped it.</p>
+  </div>
+
+  <div class="scene" data-ms="11000">
+    <p class="kicker step">What changed for operations</p>
+    <div class="pairs">
+      <div class="pair step"><div class="l">Intake staffing, same project volume</div><div class="v"><span class="from">5 people</span><span class="arrow">→</span><span>1</span></div></div>
+      <div class="pair step"><div class="l">Time for a job to reach the right queue once its gate is met</div><div class="v"><span class="from">days</span><span class="arrow">→</span><span>under a minute</span></div></div>
+    </div>
+  </div>
+
+  <div class="scene" data-ms="10000">
+    <p class="kicker step">Bringing others along</p>
+    <h2 class="mid step">The tools I build are for colleagues to run.</h2>
+    <div class="cards">
+      <div class="card step"><div class="n">213</div><div class="l">software seats audited by an IT colleague using the AI skill I built</div></div>
+      <div class="card step"><div class="n">5+</div><div class="l">developers whose AI agents load the instruction file I wrote</div></div>
+      <div class="card step"><div class="n">56</div><div class="l">company Claude seats I administered and audited</div></div>
+    </div>
+  </div>
+
+  <div class="scene" data-ms="11000">
+    <p class="kicker step">2026 · Founder, Ipsilon Solutions</p>
+    <h2 class="mid step">Then I built a studio that works this way from day one.</h2>
+    <div class="cards">
+      <div class="card step"><div class="n">14</div><div class="l">journals under technical management at Recto, the publishing-services business I co-own</div></div>
+      <div class="card step"><div class="n" data-count="1862" data-sep="1">1,862</div><div class="l">DOIs registered under Recto's prefix, with 21,400 pages typeset</div></div>
+      <div class="card step"><div class="n">2 <span style="font-size:.45em;color:var(--muted);font-weight:600">months</span></div><div class="l">from zero to launch for a three-journal scholarly publisher</div></div>
+    </div>
+    <p class="cap step">A team of three, with <b>AI agents in every stage of delivery</b>.</p>
+  </div>
+
+  <div class="scene" data-ms="9000">
+    <p class="kicker step">Keeping quality high</p>
+    <h2 class="mid step">Fast, and nothing breaks quietly.</h2>
+    <div class="flow">
+      <span class="box step">Observe only</span><span class="arrow step">→</span>
+      <span class="box step">Capped writes</span><span class="arrow step">→</span>
+      <span class="box step">Human sign-off</span><span class="arrow step">→</span>
+      <span class="box step">Kill switch</span>
+    </div>
+    <p class="cap step">One intake bot was proven on <b>24 of 24 real deals</b> before it went live, seven days after the spec.</p>
+  </div>
+
+  <div class="scene" data-ms="9000">
+    <p class="kicker step">Andrej (Andy) Pilipović</p>
+    <h2 class="big step">Operations judgment. AI leverage. Shipped.</h2>
+    <p class="sub step"><a href="https://www.linkedin.com/in/andrej-pilipovic">linkedin.com/in/andrej-pilipovic</a> · <a href="#examples">see the real examples ↓</a></p>
+  </div>
+
+  <div class="bar">
+    <button class="btn" id="play" aria-label="Pause">Pause</button>
+    <div class="ticks" id="ticks"></div>
+    <button class="btn" id="prev" aria-label="Previous scene">←</button>
+    <button class="btn" id="next" aria-label="Next scene">→</button>
+  </div>
+</section>
+
+<main class="wrap" id="examples">
+  <h2>Real examples, and what changed</h2>
+  <p class="lead">Four pieces of work from 2026 at the solar-operations company. In each one AI did the building; my part was the brief, the checking and the rollout.</p>
+
+  <div class="ex">
+    <article>
+      <p class="tag">Knowing when not to use AI</p>
+      <h3>The AI agent that was too expensive to keep</h3>
+      <p>Partner lender portals had no API, so I had an AI browser agent work them like a person. It worked, at about $0.50 a run, for a job that had to run thousands of times a day.</p>
+      <p>I kept the AI for the first successful run, recorded what it did, and replayed that recording with no model calls. Later the read moved to plain code.</p>
+      <p class="res">Result: live in production, at near-zero running cost.</p>
+    </article>
+    <article>
+      <p class="tag">Proof before launch</p>
+      <h3>An intake bot proven on 24 of 24 real deals</h3>
+      <p>A new client's deals needed to be turned into fully set-up jobs. I specified a rules engine, built by AI agents, and had it replay real historical deals until every one matched what the operations team had done by hand.</p>
+      <p class="res">Result: spec to live in seven days, with no surprises on day one.</p>
+    </article>
+    <article>
+      <p class="tag">Scale without errors</p>
+      <h3>611,593 files moved for 1,150 projects, zero failures</h3>
+      <p>A client's whole document archive had to be mirrored into our storage. I directed AI agents to build tooling that verified every file as it copied and could resume after any interruption.</p>
+      <p class="res">Result: the full archive transferred and checked, nothing lost.</p>
+    </article>
+    <article>
+      <p class="tag">Others doing the work</p>
+      <h3>A colleague's audit, run with a skill I built</h3>
+      <p>I packaged my method for auditing software licences as a reusable AI skill with instructions. An IT colleague ran the next audit with it: 213 seats reviewed, 64 recommended for removal.</p>
+      <p class="res">Result: the method outlived my involvement in it.</p>
+    </article>
+  </div>
+
+
+  <h2 style="margin-top:72px">Ipsilon Solutions: the studio I founded</h2>
+  <p class="lead">An AI-native systems studio of three, based in Banja Luka. I lead client discovery, product direction and delivery. <a href="https://www.ipsilon.solutions/">ipsilon.solutions</a></p>
+
+  <div class="ex">
+    <article>
+      <p class="tag">Co-owned business</p>
+      <h3>Recto: publishing services, built end to end</h3>
+      <p>A production and author-placement service for scholarly publishers. We built the dual-audience site, structured intake, a client portal that shows manuscript status, and EU-hosted private storage.</p>
+      <p class="res">Today: 14 journals under technical management, 1,862 DOIs registered, 21,400 pages typeset, 52 active contracts across 4 countries.</p>
+    </article>
+    <article>
+      <p class="tag">Co-owned business · in build</p>
+      <h3>Heron Science: an open citation index</h3>
+      <p>Search across journals and articles, full bibliometrics (impact factor, h-index, cited-by) and referencing packages for publishers, fed from open registries and exposed to aggregators such as Google Scholar and DOAJ.</p>
+      <p class="res">Metrics are stored as the source reports them, never recalculated from a partial sample.</p>
+    </article>
+    <article>
+      <p class="tag">Client · technical partner</p>
+      <h3>SAPCRAA: three journals live in two months</h3>
+      <p>A multidisciplinary, double-blind peer-reviewed publisher needed its whole web, publishing and automation stack. We built it, digitised more than three years of back catalogue, and prepared it for the major indexers.</p>
+      <p class="res">Result: zero to launched in two months, with the indexing groundwork in place.</p>
+    </article>
+    <article>
+      <p class="tag">Own product · live</p>
+      <h3>Bookizza: appointment booking for small businesses</h3>
+      <p>Online booking, reminders by SMS and email, staff timetables and analytics for salons, clinics and trainers, in four languages. We configure and deploy it for each customer.</p>
+      <p class="res">From first call to live in 2–5 days.</p>
+    </article>
+  </div>
+
+  <ol class="method" aria-label="How I work with AI">
+    <li><b>Brief behaviour, not code.</b> Plan first, with the decisions that are locked written down.</li>
+    <li><b>Observe before acting.</b> The automation reports what it would do, next to what people did.</li>
+    <li><b>Cap, then widen.</b> Ten records, then fifty, with a list of exactly what was touched.</li>
+    <li><b>A human signs off.</b> Old and new values side by side, reviewed by the team that owns them.</li>
+    <li><b>Check against the real thing.</b> The live record or a screenshot, never the tool's own "verified".</li>
+    <li><b>Package it for the next person.</b> Every repeatable task ends as a skill and a short guide.</li>
+  </ol>
+
+  <p class="note">A note on honesty: I am not a programmer by training. The code behind these numbers was written by AI agents under my specification and review, alongside a team of engineers. What I bring is knowing the operation, briefing clearly, and refusing to trust output I have not checked.</p>
+</main>
+
+<footer>
+  <span>Andrej (Andy) Pilipović · Banja Luka, remote · UK business hours</span>
+  <span><a href="https://www.ipsilon.solutions/">ipsilon.solutions</a> · <a href="https://www.linkedin.com/in/andrej-pilipovic">LinkedIn</a></span>
+</footer>
+
+<script>
+(function () {
+  var scenes = Array.prototype.slice.call(document.querySelectorAll('.scene'));
+  var ticksEl = document.getElementById('ticks');
+  var playBtn = document.getElementById('play');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var q = new URLSearchParams(location.search);
+  var i = -1, playing = !reduce && !q.has('paused'), t0 = 0, elapsed = 0, raf = 0, stepTimers = [];
+
+  scenes.forEach(function (s, n) {
+    var b = document.createElement('button');
+    b.className = 'tick'; b.setAttribute('aria-label', 'Scene ' + (n + 1));
+    b.appendChild(document.createElement('i'));
+    b.addEventListener('click', function () { show(n); });
+    ticksEl.appendChild(b);
+  });
+  var ticks = Array.prototype.slice.call(ticksEl.children);
+
+  function fmt(v, sep) { return sep ? Math.round(v).toLocaleString('en-US') : String(Math.round(v)); }
+  function countUp(el) {
+    var target = +el.dataset.count, sep = el.dataset.sep === '1', start = performance.now(), dur = 1100;
+    if (reduce || !playing) { el.textContent = fmt(target, sep); return; }
+    (function f(now) {
+      var p = Math.min(1, (now - start) / dur), e = 1 - Math.pow(1 - p, 3);
+      el.textContent = fmt(target * e, sep);
+      if (p < 1) requestAnimationFrame(f);
+    })(start);
+  }
+
+  function show(n) {
+    stepTimers.forEach(clearTimeout); stepTimers = [];
+    i = (n + scenes.length) % scenes.length;
+    scenes.forEach(function (s, k) {
+      s.classList.toggle('on', k === i);
+      if (k !== i) s.querySelectorAll('.step').forEach(function (e) { e.classList.remove('in'); });
+    });
+    ticks.forEach(function (t, k) { t.classList.toggle('done', k < i); t.firstChild.style.width = k < i ? '100%' : '0'; });
+    var steps = scenes[i].querySelectorAll('.step');
+    steps.forEach(function (e, k) {
+      var go = function () {
+        e.classList.add('in');
+        e.querySelectorAll('[data-count]').forEach(countUp);
+        if (e.dataset && e.dataset.count) countUp(e);
+      };
+      if (reduce || !playing) go(); else stepTimers.push(setTimeout(go, 250 + k * 420));
+    });
+    elapsed = 0; t0 = performance.now();
+  }
+
+  function loop(now) {
+    if (playing) {
+      var dur = +scenes[i].dataset.ms, e = elapsed + (now - t0);
+      ticks[i].firstChild.style.width = Math.min(100, e / dur * 100) + '%';
+      if (e >= dur) { if (i === scenes.length - 1) { setPlaying(false); ticks[i].firstChild.style.width = '100%'; } else show(i + 1); }
+    }
+    raf = requestAnimationFrame(loop);
+  }
+  function setPlaying(p) {
+    if (playing && !p) elapsed += performance.now() - t0;
+    if (!playing && p) { t0 = performance.now(); if (i === scenes.length - 1 && elapsed >= +scenes[i].dataset.ms) show(0); }
+    playing = p; playBtn.textContent = p ? 'Pause' : 'Play'; playBtn.setAttribute('aria-label', p ? 'Pause' : 'Play');
+  }
+
+  playBtn.addEventListener('click', function () { setPlaying(!playing); });
+  document.getElementById('prev').addEventListener('click', function () { show(i - 1); });
+  document.getElementById('next').addEventListener('click', function () { show(i + 1); });
+  document.addEventListener('keydown', function (ev) {
+    if (ev.target.closest && ev.target.closest('a')) return;
+    if (ev.key === 'ArrowRight') show(i + 1);
+    else if (ev.key === 'ArrowLeft') show(i - 1);
+    else if (ev.key === ' ' && ev.target === document.body) { ev.preventDefault(); setPlaying(!playing); }
+  });
+
+  setPlaying(playing);
+  show(Math.max(0, Math.min(scenes.length - 1, (+q.get('scene') || 1) - 1)));
+  raf = requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
