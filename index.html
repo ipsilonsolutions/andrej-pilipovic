@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Andrej (Andy) Pilipović · AI showreel</title>
-<meta name="description" content="How an IT and operations lead moved a company's work onto AI: real examples and what changed.">
+<title>Andy Pilipović · what I actually did</title>
+<meta name="description" content="Four years as the first technical hire at a solar-operations company, and what changed when AI arrived. In my own words.">
 <style>
 :root {
   --bg: #0d1014; --panel: #151a21; --line: #262d37;
@@ -102,97 +102,103 @@ footer { max-width: 1080px; margin: 0 auto; padding: 28px 6vw 64px; color: var(-
   .scene, .step { transition: none; }
   html { scroll-behavior: auto; }
 }
+
+.say { font-size: clamp(22px, 2.9vw, 44px); line-height: 1.22; font-weight: 600; letter-spacing: -.012em; margin: 0; max-width: 30ch; text-wrap: balance; }
+.say + .say { margin-top: 2.4vh; }
+.say.dim { color: var(--muted); font-weight: 500; }
+.plain { margin: 3.5vh 0 0; padding: 0; list-style: none; max-width: 1000px; }
+.plain li { font-size: clamp(16px, 1.75vw, 26px); padding: 1.3vh 0; border-top: 1px solid var(--line); color: #d5dbe4; }
+.plain li b { color: var(--ink); }
+.years { margin: 0; padding: 0; list-style: none; }
+.years li { display: grid; grid-template-columns: 110px 1fr; gap: 24px; padding: 22px 0; border-top: 1px solid var(--line); }
+.years .y { font-weight: 700; font-size: 20px; color: var(--accent); }
+.years p { margin: 0 0 8px; color: #c9d1dc; font-size: 16px; max-width: 70ch; }
+.years p:last-child { margin: 0; }
+.years b { color: var(--ink); }
+@media (max-width: 760px) { .years li { grid-template-columns: 1fr; gap: 6px; } }
 </style>
 </head>
 <body>
 
 <section class="reel" id="reel" aria-label="Showreel">
-  <div class="who"><span>Andrej (Andy) Pilipović</span><a href="#examples">Real examples ↓</a></div>
+  <div class="who"><span>Andrej (Andy) Pilipović</span><a href="#years">Skip to the long version ↓</a></div>
 
-  <div class="scene" data-ms="6000">
-    <p class="kicker step">AI Transformation · Operations · IT</p>
-    <h1 class="big step">I make AI the way a team works.</h1>
-    <p class="sub step">Three and a half years as the first technical hire at a US solar-operations company. Operator first. Then AI.</p>
+  <div class="scene" data-ms="8000">
+    <h1 class="big step">Hi, I'm Andy.</h1>
+    <p class="sub step">For four years I was the IT guy at a solar company that grew from about ten people to a couple of hundred. Then AI turned up and the job got a lot more interesting.</p>
   </div>
 
-  <div class="scene" data-ms="9000">
-    <p class="kicker step">2023 – 2025 · Before AI</p>
-    <h2 class="mid step">I ran the operation, so I know which work is worth automating.</h2>
+  <div class="scene" data-ms="10000">
+    <p class="kicker step">2023 · First technical hire</p>
+    <p class="say step">My job description was "whatever is broken".</p>
     <ul class="chips">
-      <li class="step">Core stack from zero: CRM, project management, telephony</li>
-      <li class="step">Helpdesk and IT function</li>
-      <li class="step">Company-wide tool migrations</li>
-      <li class="step">A business unit grown from 3 to 15 people</li>
-      <li class="step">150+ SOPs, guides and checklists</li>
+      <li class="step">Laptops and logins</li>
+      <li class="step">The phone system</li>
+      <li class="step">The CRM</li>
+      <li class="step">The wiki</li>
+      <li class="step">The helpdesk, which was me</li>
+      <li class="step">New hires, 25 at a time</li>
     </ul>
   </div>
 
-  <div class="scene" data-ms="10000">
-    <p class="kicker step">The turn</p>
-    <h2 class="mid step">Same operator. New leverage.</h2>
-    <ol class="timeline">
-      <li class="step"><div class="yr">2023</div><div class="what">ChatGPT and scripts against the work-management API</div></li>
-      <li class="step"><div class="yr">2025</div><div class="what">n8n pipelines and admin automations on live queues</div></li>
-      <li class="step hot"><div class="yr">Feb 2026</div><div class="what">Claude agents and reusable skills, for me and for colleagues</div></li>
-      <li class="step hot"><div class="yr">Jul 2026</div><div class="what">Production software, shipped through AI agents</div></li>
-    </ol>
+  <div class="scene" data-ms="13000">
+    <p class="kicker step">2024 – 2025 · Most of it was not technical</p>
+    <p class="say step">It was meetings, emails and making the call.</p>
+    <ul class="plain">
+      <li class="step"><b>Weekly client calls</b> on 300 projects we inherited from an installer that went bankrupt. Then 836 more.</li>
+      <li class="step"><b>About 200 people</b> moved to a new phone system, and the whole company to a new project tool.</li>
+      <li class="step"><b>Hiring, vendor fights, budgets</b>, and writing the one-pager the boss needed in half an hour.</li>
+      <li class="step"><b>"Fake chief of staff"</b> to our CPO. The title was a joke. The work was not.</li>
+    </ul>
+  </div>
+
+  <div class="scene" data-ms="12000">
+    <p class="kicker step">How I got technical</p>
+    <p class="say dim step">March 2024: I asked ChatGPT what a dictionary key is.</p>
+    <p class="say step">December 2026: a third of everything merged into our production platform that half-year was mine. 139 changes out of 416.</p>
+    <p class="cap step">I still can't write that code by hand. I can tell an AI exactly what I need, <b>and I can tell when it's wrong</b>.</p>
   </div>
 
   <div class="scene" data-ms="11000">
-    <p class="kicker step">Jul – Dec 2026 · Production software, not a programmer</p>
-    <div class="stats">
-      <div class="stat step"><div class="n"><span data-count="139">139</span><small> of 416</small></div><div class="l">pull requests merged to the intake platform in six months: a third of the team's output</div></div>
-      <div class="stat step"><div class="n" data-count="962">962</div><div class="l">commits directed across five repositories in 2026</div></div>
-      <div class="stat step"><div class="n"><small>~</small><span data-count="8000" data-sep="1">8,000</span></div><div class="l">jobs in the two client books the automation served</div></div>
-    </div>
-    <p class="cap step"><b>AI agents wrote the code.</b> I specified it, tested it and shipped it.</p>
-  </div>
-
-  <div class="scene" data-ms="11000">
-    <p class="kicker step">What changed for operations</p>
+    <p class="kicker step">What it did for the people doing the work</p>
     <div class="pairs">
-      <div class="pair step"><div class="l">Intake staffing, same project volume</div><div class="v"><span class="from">5 people</span><span class="arrow">→</span><span>1</span></div></div>
-      <div class="pair step"><div class="l">Time for a job to reach the right queue once its gate is met</div><div class="v"><span class="from">days</span><span class="arrow">→</span><span>under a minute</span></div></div>
+      <div class="pair step"><div class="l">People needed to run intake, same number of projects</div><div class="v"><span class="from">5</span><span class="arrow">→</span><span>1</span></div></div>
+      <div class="pair step"><div class="l">A job waiting to reach the right queue</div><div class="v"><span class="from">days</span><span class="arrow">→</span><span>under a minute</span></div></div>
     </div>
+    <p class="cap step">That was a team. I was one third of it.</p>
   </div>
 
-  <div class="scene" data-ms="10000">
-    <p class="kicker step">Bringing others along</p>
-    <h2 class="mid step">The tools I build are for colleagues to run.</h2>
+  <div class="scene" data-ms="13000">
+    <p class="kicker step">It also went wrong</p>
+    <p class="say step">A change that three AI reviews called safe took production down for 34 minutes.</p>
+    <p class="say dim step">Another one posted the same comment every two minutes until I switched it off.</p>
+    <p class="cap step">So now nothing I build may change anything until it has <b>watched people do the job first</b>, and I have compared the two.</p>
+  </div>
+
+  <div class="scene" data-ms="11000">
+    <p class="kicker step">The part I care about</p>
+    <p class="say step">Other people using it without me in the room.</p>
     <div class="cards">
-      <div class="card step"><div class="n">213</div><div class="l">software seats audited by an IT colleague using the AI skill I built</div></div>
-      <div class="card step"><div class="n">5+</div><div class="l">developers whose AI agents load the instruction file I wrote</div></div>
-      <div class="card step"><div class="n">56</div><div class="l">company Claude seats I administered and audited</div></div>
+      <div class="card step"><div class="n">213</div><div class="l">software seats audited by an IT colleague, with an AI skill I wrote for the job</div></div>
+      <div class="card step"><div class="n">5+</div><div class="l">developers whose AI agents start by reading the instructions I wrote</div></div>
+      <div class="card step"><div class="n">56</div><div class="l">company Claude seats I looked after and audited, seat by seat</div></div>
     </div>
   </div>
 
   <div class="scene" data-ms="11000">
-    <p class="kicker step">2026 · Founder, Ipsilon Solutions</p>
-    <h2 class="mid step">Then I built a studio that works this way from day one.</h2>
+    <p class="kicker step">2026 · On the side</p>
+    <p class="say step">I started a small studio, Ipsilon. There are three of us.</p>
     <div class="cards">
-      <div class="card step"><div class="n">14</div><div class="l">journals under technical management at Recto, the publishing-services business I co-own</div></div>
-      <div class="card step"><div class="n" data-count="1862" data-sep="1">1,862</div><div class="l">DOIs registered under Recto's prefix, with 21,400 pages typeset</div></div>
-      <div class="card step"><div class="n">2 <span style="font-size:.45em;color:var(--muted);font-weight:600">months</span></div><div class="l">from zero to launch for a three-journal scholarly publisher</div></div>
+      <div class="card step"><div class="n">14</div><div class="l">journals run on Recto, a publishing-services business I co-own</div></div>
+      <div class="card step"><div class="n" data-count="1862" data-sep="1">1,862</div><div class="l">DOIs registered through it, and 21,400 pages typeset</div></div>
+      <div class="card step"><div class="n">2 <span style="font-size:.45em;color:var(--muted);font-weight:600">months</span></div><div class="l">to take a three-journal publisher from nothing to launched</div></div>
     </div>
-    <p class="cap step">A team of three, with <b>AI agents in every stage of delivery</b>.</p>
   </div>
 
-  <div class="scene" data-ms="9000">
-    <p class="kicker step">Keeping quality high</p>
-    <h2 class="mid step">Fast, and nothing breaks quietly.</h2>
-    <div class="flow">
-      <span class="box step">Observe only</span><span class="arrow step">→</span>
-      <span class="box step">Capped writes</span><span class="arrow step">→</span>
-      <span class="box step">Human sign-off</span><span class="arrow step">→</span>
-      <span class="box step">Kill switch</span>
-    </div>
-    <p class="cap step">One intake bot was proven on <b>24 of 24 real deals</b> before it went live, seven days after the spec.</p>
-  </div>
-
-  <div class="scene" data-ms="9000">
-    <p class="kicker step">Andrej (Andy) Pilipović</p>
-    <h2 class="big step">Operations judgment. AI leverage. Shipped.</h2>
-    <p class="sub step"><a href="https://www.linkedin.com/in/andrej-pilipovic">linkedin.com/in/andrej-pilipovic</a> · <a href="#examples">see the real examples ↓</a></p>
+  <div class="scene" data-ms="10000">
+    <p class="say step">That's the short version.</p>
+    <p class="say dim step">I did the boring manual version of this work for years before I automated any of it. I think that is why the automation works.</p>
+    <p class="sub step"><a href="#years">The long version ↓</a> · <a href="https://www.linkedin.com/in/andrej-pilipovic">LinkedIn</a></p>
   </div>
 
   <div class="bar">
@@ -203,79 +209,130 @@ footer { max-width: 1080px; margin: 0 auto; padding: 28px 6vw 64px; color: var(-
   </div>
 </section>
 
-<main class="wrap" id="examples">
-  <h2>Real examples, and what changed</h2>
-  <p class="lead">Four pieces of work from 2026 at the solar-operations company. In each one AI did the building; my part was the brief, the checking and the rollout.</p>
+<main class="wrap" id="years">
+  <h2>Four years, the long version</h2>
+  <p class="lead">Most of this was done by hand, in meetings and in my inbox, long before any AI was involved.</p>
+
+  <ol class="years">
+    <li><div class="y">2023</div><div>
+      <p>Joined in April as the first technical hire. About ten people, about a hundred projects.</p>
+      <p>Set up the basics: accounts, a password manager, phones, the CRM, the project tool. <b>Every IT question came to me</b>, so I learned what people actually get stuck on.</p>
+    </div></li>
+    <li><div class="y">2024</div><div>
+      <p>Became Head of IT. Built a proper helpdesk with four severity levels, wrote the IT wiki, wrote the hardware spec for new hires and the script that sets their laptops up.</p>
+      <p>Nobody was going to build me reports, so I started getting ChatGPT to write small Python scripts against our project tool. Daily reports, audits, who-owns-what. Then dashboards in Power BI and Tableau.</p>
+      <p>From the autumn I was also <b>checking client work by hand</b> for a book of projects we had taken over from a bankrupt installer.</p>
+    </div></li>
+    <li><div class="y">2025</div><div>
+      <p>The year of people and clients. I ran that inherited book: about 300 projects with a hard deadline, then 836 more from a second insolvency. <b>Weekly reports to the client, the KPI definitions, and meetings where we went through it job by job.</b></p>
+      <p>Onboarded 25 people in one cohort. Hired for IT and for product. Compared vendors, argued renewals, and rebuilt how the operations queues were organised, including a rollout to about a thousand live tasks.</p>
+      <p>Roughly half my time went to being the CPO's chief of staff: briefs, hiring packs, and whatever needed deciding by Friday.</p>
+    </div></li>
+    <li><div class="y">Early 2026</div><div>
+      <p>My biggest IT project: moving about 200 people from one phone system to another. I wrote the decision brief and the cost model, ran the cut-over tracker and chased the vendor.</p>
+      <p>Wrote the spec for automating project intake, a "conveyor belt" of stages and gates. Moved my own work from ChatGPT to Claude and started building AI tools for colleagues in IT and customer experience.</p>
+    </div></li>
+    <li><div class="y">Jul – Dec 2026</div><div>
+      <p>Joined the engineering team building it and <b>shipped production software through AI agents</b>: 139 of the 416 changes merged in six months.</p>
+      <p>Still doing the human part. In December I sat with two clients' team leads and mapped how they really work, including a commission formula that only existed in someone's head.</p>
+    </div></li>
+  </ol>
+
+  <h2 style="margin-top:72px" id="examples">Things that happened</h2>
+  <p class="lead">Eight of them. Some involve AI. Several are about a person, a meeting or a number that looked wrong.</p>
 
   <div class="ex">
     <article>
+      <p class="tag">No AI involved</p>
+      <h3>"Half of these jobs fail"</h3>
+      <p>The operations team reported that about half the jobs from one client system were failing. Before anyone built a fix, I had it measured.</p>
+      <p class="res">About 99% were fine. We rewrote the ticket around the real 1%.</p>
+    </article>
+    <article>
+      <p class="tag">No AI involved</p>
+      <h3>A migration with 28 days left and nothing live</h3>
+      <p>We were leaving one project tool for another and, four weeks before cutoff, nothing was running in the new one. I put every blocker, contradiction and open decision on one page. There were thirteen decisions nobody had made.</p>
+      <p class="res">The page also caught an import set to move 2,594 jobs when we had agreed 1,177. Three days later the first client was across.</p>
+    </article>
+    <article>
+      <p class="tag">Knowing when to stop</p>
+      <h3>Five clean nights, and I still switched it off</h3>
+      <p>An automation that updates project records had run five nights with no errors. I still did not think it was ready, so I stopped it and had 210 records put back from the audit log.</p>
+      <p class="res">Zero errors on the restore. Five good nights is not the same as ready.</p>
+    </article>
+    <article>
       <p class="tag">Knowing when not to use AI</p>
       <h3>The AI agent that was too expensive to keep</h3>
-      <p>Partner lender portals had no API, so I had an AI browser agent work them like a person. It worked, at about $0.50 a run, for a job that had to run thousands of times a day.</p>
-      <p>I kept the AI for the first successful run, recorded what it did, and replayed that recording with no model calls. Later the read moved to plain code.</p>
-      <p class="res">Result: live in production, at near-zero running cost.</p>
+      <p>Lender portals had no API, so I had an AI browser agent work them like a person would. It worked, at about 50 cents a go, for something that had to run thousands of times a day.</p>
+      <p class="res">I kept the AI for the first run, recorded what it did and replayed that for free. Later it became plain code.</p>
+    </article>
+    <article>
+      <p class="tag">When it broke</p>
+      <h3>Production down for 34 minutes</h3>
+      <p>A change had been through three rounds of AI review and all three said it was safe. It crashed the service the moment it was merged.</p>
+      <p class="res">What I took from it: a review is an opinion. Running the thing is the only test.</p>
     </article>
     <article>
       <p class="tag">Proof before launch</p>
-      <h3>An intake bot proven on 24 of 24 real deals</h3>
-      <p>A new client's deals needed to be turned into fully set-up jobs. I specified a rules engine, built by AI agents, and had it replay real historical deals until every one matched what the operations team had done by hand.</p>
-      <p class="res">Result: spec to live in seven days, with no surprises on day one.</p>
+      <h3>24 real deals, replayed</h3>
+      <p>A new client's deals had to become fully set-up jobs. Before the bot touched anything live, it replayed 24 deals the team had already done by hand, until every one matched.</p>
+      <p class="res">Seven days from spec to live. I chose not to put AI in the bot itself: rules were safer.</p>
     </article>
     <article>
-      <p class="tag">Scale without errors</p>
-      <h3>611,593 files moved for 1,150 projects, zero failures</h3>
-      <p>A client's whole document archive had to be mirrored into our storage. I directed AI agents to build tooling that verified every file as it copied and could resume after any interruption.</p>
-      <p class="res">Result: the full archive transferred and checked, nothing lost.</p>
+      <p class="tag">The detail that mattered</p>
+      <h3>One letter hid 387 jobs</h3>
+      <p>An account manager's dashboard showed zero jobs. The cause was a one-character difference in how their name was spelled in two systems.</p>
+      <p class="res">I asked for the narrow fix first, then pushed for the real one: a single list of employees that every system reads.</p>
     </article>
     <article>
-      <p class="tag">Others doing the work</p>
-      <h3>A colleague's audit, run with a skill I built</h3>
-      <p>I packaged my method for auditing software licences as a reusable AI skill with instructions. An IT colleague ran the next audit with it: 213 seats reviewed, 64 recommended for removal.</p>
-      <p class="res">Result: the method outlived my involvement in it.</p>
+      <p class="tag">Someone else doing it</p>
+      <h3>A colleague's audit, without me</h3>
+      <p>I turned the way I audit software licences into an AI skill with instructions. An IT colleague ran the next audit with it: 213 seats checked, 64 flagged for removal.</p>
+      <p class="res">That is the test I care about most: does it work when I'm not there?</p>
     </article>
   </div>
 
-
-  <h2 style="margin-top:72px">Ipsilon Solutions: the studio I founded</h2>
-  <p class="lead">An AI-native systems studio of three, based in Banja Luka. I lead client discovery, product direction and delivery. <a href="https://www.ipsilon.solutions/">ipsilon.solutions</a></p>
+  <h2 style="margin-top:72px">Ipsilon, the studio</h2>
+  <p class="lead">Three of us in Banja Luka. I find the clients, decide what gets built and make sure it lands; a developer writes most of the code. <a href="https://www.ipsilon.solutions/">ipsilon.solutions</a></p>
 
   <div class="ex">
     <article>
       <p class="tag">Co-owned business</p>
-      <h3>Recto: publishing services, built end to end</h3>
-      <p>A production and author-placement service for scholarly publishers. We built the dual-audience site, structured intake, a client portal that shows manuscript status, and EU-hosted private storage.</p>
-      <p class="res">Today: 14 journals under technical management, 1,862 DOIs registered, 21,400 pages typeset, 52 active contracts across 4 countries.</p>
+      <h3>Recto</h3>
+      <p>Production and author-placement services for scholarly publishers. We built the site, the intake forms, a client portal that shows where a manuscript is, and private EU storage.</p>
+      <p class="res">Today: 14 journals, 1,862 DOIs registered, 21,400 pages typeset, 52 active contracts in 4 countries.</p>
     </article>
     <article>
       <p class="tag">Co-owned business · in build</p>
-      <h3>Heron Science: an open citation index</h3>
-      <p>Search across journals and articles, full bibliometrics (impact factor, h-index, cited-by) and referencing packages for publishers, fed from open registries and exposed to aggregators such as Google Scholar and DOAJ.</p>
-      <p class="res">Metrics are stored as the source reports them, never recalculated from a partial sample.</p>
+      <h3>Heron Science</h3>
+      <p>An open citation index: search across journals and articles, the usual metrics, and referencing packages for publishers.</p>
+      <p class="res">One rule we set: we show metrics as the source reports them, and never invent a number from a partial sample.</p>
     </article>
     <article>
-      <p class="tag">Client · technical partner</p>
-      <h3>SAPCRAA: three journals live in two months</h3>
-      <p>A multidisciplinary, double-blind peer-reviewed publisher needed its whole web, publishing and automation stack. We built it, digitised more than three years of back catalogue, and prepared it for the major indexers.</p>
-      <p class="res">Result: zero to launched in two months, with the indexing groundwork in place.</p>
+      <p class="tag">Client · we are the technical side</p>
+      <h3>SAPCRAA</h3>
+      <p>A peer-reviewed publisher with three journals needed its whole web and publishing stack. We built it and digitised more than three years of back issues.</p>
+      <p class="res">Nothing to launched in two months.</p>
     </article>
     <article>
-      <p class="tag">Own product · live</p>
-      <h3>Bookizza: appointment booking for small businesses</h3>
-      <p>Online booking, reminders by SMS and email, staff timetables and analytics for salons, clinics and trainers, in four languages. We configure and deploy it for each customer.</p>
-      <p class="res">From first call to live in 2–5 days.</p>
+      <p class="tag">Our own product · live</p>
+      <h3>Bookizza</h3>
+      <p>Appointment booking for salons, clinics and trainers, in four languages. We set it up for each customer ourselves.</p>
+      <p class="res">First call to live in two to five days.</p>
     </article>
   </div>
 
-  <ol class="method" aria-label="How I work with AI">
-    <li><b>Brief behaviour, not code.</b> Plan first, with the decisions that are locked written down.</li>
-    <li><b>Observe before acting.</b> The automation reports what it would do, next to what people did.</li>
-    <li><b>Cap, then widen.</b> Ten records, then fifty, with a list of exactly what was touched.</li>
-    <li><b>A human signs off.</b> Old and new values side by side, reviewed by the team that owns them.</li>
-    <li><b>Check against the real thing.</b> The live record or a screenshot, never the tool's own "verified".</li>
-    <li><b>Package it for the next person.</b> Every repeatable task ends as a skill and a short guide.</li>
+  <h2 style="margin-top:72px">How I work with AI, roughly</h2>
+  <ol class="method" aria-label="How I work with AI" style="margin-top:20px">
+    <li><b>Say what should happen, not how to code it.</b> Plan first. Write down what is already decided.</li>
+    <li><b>Watch before touching.</b> It reports what it would do, next to what people actually did.</li>
+    <li><b>Ten, then fifty.</b> Small batches, with a list of exactly what was changed.</li>
+    <li><b>The team that owns it signs off.</b> Old and new values side by side.</li>
+    <li><b>Check the real thing.</b> The live record or a screenshot. Never the AI saying "verified".</li>
+    <li><b>Leave it usable.</b> Anything I do twice becomes a skill and a short guide for the next person.</li>
   </ol>
 
-  <p class="note">A note on honesty: I am not a programmer by training. The code behind these numbers was written by AI agents under my specification and review, alongside a team of engineers. What I bring is knowing the operation, briefing clearly, and refusing to trust output I have not checked.</p>
+  <p class="note">Two things I should be straight about. I am not a programmer by training: the code behind these numbers was written by AI agents to my specification, alongside a team of engineers. And most of what I did in four years is not on this page, because it happened in meetings, inboxes and conversations. I am happy to talk through any of it.</p>
 </main>
 
 <footer>
